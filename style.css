@@ -1,0 +1,473 @@
+/* =========================================================
+   ตั้งค่าตัวแปรสีสำหรับ Light Mode (ค่าเริ่มต้น)
+========================================================== */
+:root {
+  --bg-color: #f1f5f9;
+  --surface-color: #ffffff;
+  --text-color: #1e293b;
+  --muted-text: #64748b;
+  --border-color: #cbd5e1;
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+  --danger-color: #ef4444;
+  --success-color: #16a34a;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* =========================================================
+   ฟังก์ชันที่ 1: คลาส dark-theme สำหรับสลับธีมมืดบน <body>
+========================================================== */
+body.dark-theme {
+  --bg-color: #0f172a;
+  --surface-color: #1e293b;
+  --text-color: #f8fafc;
+  --muted-text: #94a3b8;
+  --border-color: #334155;
+  --primary-color: #3b82f6;
+  --primary-hover: #60a5fa;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+/* รีเซ็ตและตั้งค่าพื้นฐาน */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   แถบเมนูด้านบน (Navbar)
+========================================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--surface-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-brand h1 {
+  font-size: 1.35rem;
+  color: var(--primary-color);
+}
+
+.welcome-badge {
+  background-color: rgba(37, 99, 235, 0.12);
+  color: var(--primary-color);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.clock-badge {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.05rem;
+  font-weight: bold;
+  padding: 0.35rem 0.8rem;
+  border-radius: 8px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+}
+
+/* =========================================================
+   โครงสร้างคอนเทนเนอร์และการ์ดหลัก
+========================================================== */
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.card {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--primary-color);
+}
+
+.section-desc {
+  color: var(--muted-text);
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   ปุ่มกดมาตรฐาน
+========================================================== */
+.btn {
+  padding: 0.55rem 1.1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+
+.btn-outline:hover {
+  background-color: var(--bg-color);
+}
+
+.btn-danger {
+  background-color: var(--danger-color);
+  color: #ffffff;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.82rem;
+}
+
+.btn-sm {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+/* =========================================================
+   ฟังก์ชันที่ 1: Modal ยินดีต้อนรับ
+========================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  padding: 1rem;
+}
+
+.modal-box {
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  width: 100%;
+  max-width: 420px;
+  padding: 2rem;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.modal-box h2 {
+  margin-bottom: 0.5rem;
+  color: var(--primary-color);
+}
+
+.modal-box p {
+  margin-bottom: 1rem;
+  color: var(--muted-text);
+}
+
+.modal-box input {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.modal-box .btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* =========================================================
+   ฟังก์ชันที่ 2: หน้าร้านขายสินค้าและตะกร้า
+========================================================== */
+.shop-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.product-card {
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.product-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+  background-color: #e2e8f0;
+}
+
+.product-info {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.product-info h4 {
+  font-size: 1rem;
+}
+
+.product-price {
+  color: var(--primary-color);
+  font-weight: bold;
+  font-size: 1.05rem;
+}
+
+.cart-box {
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.2rem;
+}
+
+.cart-list {
+  list-style: none;
+  margin: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.cart-item {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.empty-cart-msg {
+  color: var(--muted-text);
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.cart-summary {
+  border-top: 2px dashed var(--border-color);
+  padding-top: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1rem;
+}
+
+/* =========================================================
+   ฟังก์ชันที่ 3: มินิเกม Speed Clicker
+========================================================== */
+.game-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background-color: var(--bg-color);
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.game-area {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  background-color: var(--bg-color);
+  border: 2px dashed var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.target-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #f59e0b;
+  color: #ffffff;
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(245, 158, 11, 0.4);
+}
+
+.target-btn:hover:not(:disabled) {
+  background-color: #d97706;
+}
+
+.game-result {
+  margin-top: 0.85rem;
+  font-weight: bold;
+  color: var(--success-color);
+  min-height: 1.5rem;
+}
+
+/* =========================================================
+   ฟังก์ชันที่ 4 & 5: แบบฟอร์มและสมุดบันทึกสด
+========================================================== */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+  width: 100%;
+  padding: 0.65rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.radio-group {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-color);
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.error-text {
+  color: var(--danger-color);
+  font-size: 0.85rem;
+  min-height: 1.1rem;
+}
+
+.thank-you-box {
+  background-color: rgba(22, 163, 74, 0.1);
+  border: 2px solid var(--success-color);
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.note-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.over-limit {
+  color: var(--danger-color);
+}
+
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--muted-text);
+  font-size: 0.9rem;
+}
+
+/* รองรับหน้าจอมือถือและแท็บเล็ต */
+@media (max-width: 850px) {
+  .shop-layout,
+  .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+}
