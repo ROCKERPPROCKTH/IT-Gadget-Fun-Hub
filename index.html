@@ -5,9 +5,152 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IT Gadget & Fun Hub – ระบบเว็บท่าอัจฉริยะ</title>
   <!-- เชื่อมต่อไฟล์ CSS สำหรับตกแต่งหน้าเว็บ -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="modern.css">
 </head>
 <body>
+
+  <div id="appShell" class="app-shell hidden">
+    <!-- =========================================================
+         ส่วนหัวเว็บไซต์ (Header & Navigation Bar)
+    ========================================================== -->
+    <header class="navbar">
+      <div class="nav-brand">
+        <div class="brand-mark">IT</div>
+        <div>
+          <h1>IT Gadget &amp; Fun Hub</h1>
+          <span id="welcomeText" class="welcome-badge">ยินดีต้อนรับ ผู้เยี่ยมชม</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="เมนูหลัก">
+        <a href="#shopSection">ร้านค้า</a>
+        <a href="#gamesSection">มินิเกม</a>
+        <a href="#surveySection">แบบสอบถาม</a>
+      </nav>
+
+      <div class="nav-controls">
+        <div id="digitalClock" class="clock-badge">00:00:00</div>
+        <button id="themeToggleBtn" class="icon-btn" aria-label="สลับโหมดมืด">โหมดมืด</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero-panel">
+        <div>
+          <span class="eyebrow">DIGITAL PLAYGROUND</span>
+          <h2>ร้าน Gadget และคลังมินิเกมในที่เดียว</h2>
+          <p>สำรวจสินค้า เล่นเกม ผ่อนคลาย และแบ่งปันความคิดเห็นได้ในอินเทอร์เฟซเดียว</p>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <span>⚡</span><span>🎮</span><span>♟️</span>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           ฟังก์ชันที่ 2: ระบบหน้าร้านขายสินค้าไอที
+      ========================================================== -->
+      <section class="card" id="shopSection">
+        <div class="section-heading">
+          <div><span class="section-kicker">SHOP</span><h2>ร้านอุปกรณ์ไอที</h2></div>
+          <span class="live-pill">สินค้าแนะนำ</span>
+        </div>
+        <div class="shop-layout">
+          <div class="products-wrapper">
+            <div id="productList" class="product-grid"></div>
+          </div>
+
+          <aside class="cart-box">
+            <div class="cart-heading"><h3>ตะกร้าสินค้า</h3><span id="cartCount">0</span></div>
+            <ul id="cart" class="cart-list">
+              <li class="empty-cart-msg">ยังไม่มีสินค้าในตะกร้า</li>
+            </ul>
+            <div class="cart-summary">
+              <span>ราคารวมสุทธิ</span>
+              <strong><span id="totalPrice">0</span> บาท</strong>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           ส่วนมินิเกมทั้ง 3 เกม
+      ========================================================== -->
+      <section class="card games-card" id="gamesSection">
+        <div class="section-heading">
+          <div><span class="section-kicker">ARCADE</span><h2>Game Zone</h2></div>
+          <span class="live-pill">เล่นได้ทันที</span>
+        </div>
+
+        <div class="game-tabs" role="tablist">
+          <button class="game-tab active" data-target="speedGame">Speed Clicker</button>
+          <button class="game-tab" data-target="memoryGame">Memory Match</button>
+          <button class="game-tab" data-target="chessGame">Chess</button>
+        </div>
+
+        <div id="speedGame" class="game-panel active">
+          <div class="game-panel-heading">
+            <div><h3>⚡ Speed Clicker</h3><p>คลิกเป้าหมายให้มากที่สุดภายใน 10 วินาที</p></div>
+            <div class="game-stat"><span>เวลา</span><strong id="timeLeft">10</strong></div>
+            <div class="game-stat"><span>คะแนน</span><strong id="clickScore">0</strong></div>
+          </div>
+          <div class="game-status">
+            <button id="startGameBtn" class="btn btn-primary">เริ่มเกม</button>
+          </div>
+          <div id="gameArea" class="game-area">
+            <button id="clickTargetBtn" class="btn target-btn" disabled>คลิกฉันสิ!</button>
+          </div>
+          <p id="gameResult" class="game-result"></p>
+        </div>
+
+        <div id="memoryGame" class="game-panel">
+          <div class="game-panel-heading">
+            <div><h3>🧠 Memory Match</h3><p>เปิดไพ่เพื่อจับคู่ให้ครบทุกคู่ด้วยจำนวนครั้งน้อยที่สุด</p></div>
+            <div class="game-stat"><span>การเปิด</span><strong id="memoryMoves">0</strong></div>
+          </div>
+          <div id="memoryGrid" class="memory-grid"></div>
+          <p id="memoryResult" class="game-result"></p>
+          <button id="resetMemoryBtn" class="btn btn-outline">เริ่มเกมใหม่</button>
+        </div>
+
+        <div id="chessGame" class="game-panel">
+          <div class="game-panel-heading">
+            <div><h3>♟️ Chess</h3><p>หมากรุกสองผู้เล่น เปิดตารางและสลับตาเดิน</p></div>
+            <div class="game-stat"><span>ตานี้</span><strong id="chessTurn">ขาว</strong></div>
+          </div>
+          <div class="chess-layout">
+            <div id="chessBoard" class="chess-board" aria-label="กระดานหมากรุก"></div>
+            <div class="chess-side">
+              <p id="chessStatus">รอขาวเดินก่อน</p>
+              <div id="capturedPieces" class="captured-pieces">ไม่มีหมากที่ถูกกิน</div>
+              <button id="resetChessBtn" class="btn btn-outline">เริ่มเกมใหม่</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="two-col-grid">
+        <section class="card" id="surveySection">
+          <div class="section-heading"><div><span class="section-kicker">FEEDBACK</span><h2>แบบสอบถาม</h2></div></div>
+          <form id="surveyForm" novalidate>
+            <div class="form-group"><label for="fullName">ชื่อ-นามสกุล *</label><input type="text" id="fullName" placeholder="กรอกชื่อ-นามสกุล"><small id="nameError" class="error-text"></small></div>
+            <div class="form-group"><label for="email">อีเมล *</label><input type="email" id="email" placeholder="example@email.com"><small id="emailError" class="error-text"></small></div>
+            <div class="form-group"><label>ระดับความพึงพอใจ *</label><div id="ratingBox" class="radio-group"><label><input type="radio" name="satisfaction" value="ดีมาก"> ดีมาก</label><label><input type="radio" name="satisfaction" value="ปานกลาง"> ปานกลาง</label><label><input type="radio" name="satisfaction" value="ควรปรับปรุง"> ควรปรับปรุง</label></div><small id="ratingError" class="error-text"></small></div>
+            <div class="form-group"><label for="feedback">ข้อเสนอแนะเพิ่มเติม</label><textarea id="feedback" rows="3" placeholder="เขียนข้อเสนอแนะของคุณที่นี่..."></textarea></div>
+            <button type="submit" class="btn btn-primary">ส่งแบบสอบถาม</button>
+          </form>
+          <div id="thankYouBox" class="thank-you-box hidden"><h3>ขอบคุณสำหรับการตอบแบบสอบถาม!</h3><div id="surveySummary"></div><button id="resetSurveyBtn" class="btn btn-outline">ทำแบบสอบถามอีกครั้ง</button></div>
+        </section>
+
+        <section class="card" id="notesSection">
+          <div class="section-heading"><div><span class="section-kicker">NOTES</span><h2>สมุดบันทึกสด</h2></div></div>
+          <div class="form-group"><label for="liveNote">ข้อความบันทึกของคุณ</label><textarea id="liveNote" rows="8" placeholder="พิมพ์โน้ตที่ต้องการบันทึกตรงนี้..."></textarea></div>
+          <div class="note-footer"><span id="charCount">พิมพ์ไปแล้ว: 0 / 200 ตัวอักษร</span><button id="clearNoteBtn" class="btn btn-outline btn-sm">ล้างข้อความ</button></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer"><p>IT Gadget &amp; Fun Hub · Digital Playground</p></footer>
+  </div>
 
   <!-- =========================================================
        ฟังก์ชันที่ 1: หน้าต่าง Modal ต้อนรับ (Welcome Modal)
@@ -27,154 +170,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       ส่วนหัวเว็บไซต์ (Header & Navigation Bar)
-       รวมชื่อต้อนรับ (ฟังก์ชัน 1), ปุ่มสลับธีม (ฟังก์ชัน 1), และนาฬิกาดิจิทัล (ฟังก์ชัน 5)
-  ========================================================== -->
-  <header class="navbar">
-    <div class="nav-brand">
-      <h1>IT Gadget & Fun Hub</h1>
-      <!-- แสดงข้อความต้อนรับด้วย .textContent -->
-      <span id="welcomeText" class="welcome-badge">ยินดีต้อนรับ ผู้เยี่ยมชม</span>
-    </div>
-
-    <div class="nav-controls">
-      <!-- ฟังก์ชันที่ 5: นาฬิกาดิจิทัลอัปเดตทุก 1 วินาที -->
-      <div id="digitalClock" class="clock-badge">00:00:00</div>
-      
-      <!-- ฟังก์ชันที่ 1: ปุ่มสลับธีม Dark / Light Mode -->
-      <button id="themeToggleBtn" class="btn btn-outline">โหมดมืด</button>
-    </div>
-  </header>
-
-  <main class="container">
-
-    <!-- =========================================================
-         ฟังก์ชันที่ 2: ระบบหน้าร้านขายสินค้าไอที (Interactive Shop & Cart)
-    ========================================================== -->
-    <section class="card" id="shopSection">
-      <h2>1. หน้าร้านขายสินค้าไอที (Interactive Shop & Cart)</h2>
-      <div class="shop-layout">
-        
-        <!-- พื้นที่แสดงการ์ดสินค้า (สร้างแบบไดนามิกด้วย JS) -->
-        <div class="products-wrapper">
-          <h3>รายการสินค้าแนะนำ</h3>
-          <div id="productList" class="product-grid"></div>
-        </div>
-
-        <!-- กล่องตะกร้าสินค้าตามข้อกำหนด id="cart" -->
-        <aside class="cart-box">
-          <h3>ตะกร้าสินค้าของคุณ</h3>
-          <ul id="cart" class="cart-list">
-            <li class="empty-cart-msg">ยังไม่มีสินค้าในตะกร้า</li>
-          </ul>
-          <div class="cart-summary">
-            <span>ราคารวมสุทธิ:</span>
-            <strong><span id="totalPrice">0</span> บาท</strong>
-          </div>
-        </aside>
-
-      </div>
-    </section>
-
-    <!-- =========================================================
-         ฟังก์ชันที่ 3: มินิเกมโต้ตอบ (เลือกตัวเลือก ข: เกมทดสอบความเร็วคลิก 10 วินาที)
-    ========================================================== -->
-    <section class="card" id="gameSection">
-      <h2>2. มินิเกมทดสอบความเร็วคลิก 10 วินาที (Speed Clicker)</h2>
-      <p class="section-desc">กดปุ่มเริ่มเกม จากนั้นคลิกปุ่ม "คลิกฉันสิ!" ให้ได้มากที่สุดภายใน 10 วินาที</p>
-
-      <div class="game-status">
-        <span>เวลาที่เหลือ: <strong id="timeLeft">10</strong> วินาที</span>
-        <span>คะแนนของคุณ: <strong id="clickScore">0</strong> ครั้ง</span>
-        <button id="startGameBtn" class="btn btn-primary">เริ่มเกม</button>
-      </div>
-
-      <!-- พื้นที่สำหรับให้ปุ่มสุ่มย้ายตำแหน่ง (position: relative) -->
-      <div id="gameArea" class="game-area">
-        <button id="clickTargetBtn" class="btn target-btn" disabled>คลิกฉันสิ!</button>
-      </div>
-
-      <!-- กล่องสรุปผลคะแนนเมื่อหมดเวลา -->
-      <p id="gameResult" class="game-result"></p>
-    </section>
-
-    <!-- =========================================================
-         ฟังก์ชันที่ 4 และ 5: จัดวางคู่กันแบบ 2 คอลัมน์
-    ========================================================== -->
-    <div class="two-col-grid">
-
-      <!-- ฟังก์ชันที่ 4: แบบสอบถามความพึงพอใจและตรวจสอบข้อมูล -->
-      <section class="card" id="surveySection">
-        <h2>3. แบบสอบถามความพึงพอใจ</h2>
-
-        <!-- ใช้ novalidate เพื่อให้ควบคุมการตรวจสอบข้อมูลผ่าน JS DOM เองทั้งหมด -->
-        <form id="surveyForm" novalidate>
-          <div class="form-group">
-            <label for="fullName">ชื่อ-นามสกุล *</label>
-            <input type="text" id="fullName" placeholder="กรอกชื่อ-นามสกุล">
-            <small id="nameError" class="error-text"></small>
-          </div>
-
-          <div class="form-group">
-            <label for="email">อีเมล *</label>
-            <input type="email" id="email" placeholder="example@email.com">
-            <small id="emailError" class="error-text"></small>
-          </div>
-
-          <div class="form-group">
-            <label>ระดับความพึงพอใจ *</label>
-            <div id="ratingBox" class="radio-group">
-              <label><input type="radio" name="satisfaction" value="ดีมาก"> ดีมาก</label>
-              <label><input type="radio" name="satisfaction" value="ปานกลาง"> ปานกลาง</label>
-              <label><input type="radio" name="satisfaction" value="ควรปรับปรุง"> ควรปรับปรุง</label>
-            </div>
-            <small id="ratingError" class="error-text"></small>
-          </div>
-
-          <div class="form-group">
-            <label for="feedback">ข้อเสนอแนะเพิ่มเติม</label>
-            <textarea id="feedback" rows="3" placeholder="เขียนข้อเสนอแนะของคุณที่นี่..."></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary">ส่งแบบสอบถาม</button>
-        </form>
-
-        <!-- กล่องข้อความขอบคุณและสรุปข้อมูล (ซ่อนไว้ก่อนจนกว่าจะส่งสำเร็จ) -->
-        <div id="thankYouBox" class="thank-you-box hidden">
-          <h3>ขอบคุณสำหรับการตอบแบบสอบถาม!</h3>
-          <div id="surveySummary"></div>
-          <button id="resetSurveyBtn" class="btn btn-outline">ทำแบบสอบถามอีกครั้ง</button>
-        </div>
-      </section>
-
-      <!-- ฟังก์ชันที่ 5: สมุดบันทึกสด (Live Text Counter) -->
-      <section class="card" id="notesSection">
-        <h2>4. สมุดบันทึกสด (Live Notes)</h2>
-        <p class="section-desc">จดบันทึกสั้นๆ ระบบจะนับจำนวนตัวอักษรแบบเรียลไทม์ (จำกัดไม่เกิน 200 ตัวอักษร)</p>
-
-        <div class="form-group">
-          <label for="liveNote">ข้อความบันทึกของคุณ:</label>
-          <!-- ช่องจดโน้ตตามข้อกำหนด id="liveNote" -->
-          <textarea id="liveNote" rows="8" placeholder="พิมพ์โน้ตที่ต้องการบันทึกตรงนี้..."></textarea>
-        </div>
-
-        <!-- แสดงตัวเลขนับจำนวนตัวอักษรแบบสดๆ -->
-        <div class="note-footer">
-          <span id="charCount">พิมพ์ไปแล้ว: 0 / 200 ตัวอักษร</span>
-          <button id="clearNoteBtn" class="btn btn-outline btn-sm">ล้างข้อความ</button>
-        </div>
-      </section>
-
-    </div>
-
-  </main>
-
-  <footer class="footer">
-    <p>IT Gadget & Fun Hub – โปรเจกต์ปฏิบัติการ JavaScript DOM</p>
-  </footer>
-
   <!-- เชื่อมต่อไฟล์ JavaScript ไว้ท้ายสุดเพื่อให้โหลด DOM ครบก่อนทำงาน -->
-  <script src="script.js"></script>
+  <script src="modern-script.js"></script>
 </body>
 </html>
