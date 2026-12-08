@@ -117,7 +117,14 @@ let openCards = [];
 let memoryLocked = false;
 
 function resetMemory() {
-  const values = ['🎮','🎧','⌨️','🖱️','💻','📱','🎮','🎧','⌨️','🖱️','💻','📱'].sort(() => Math.random() - 0.5);
+  const values = ['🎮','🎧','⌨️','🖱️','💻','📱','🎮','🎧','⌨️','🖱️','💻','📱'];
+
+  // Fisher-Yates shuffle: สุ่มตำแหน่งไพ่ให้แตกต่างกันทุกครั้งที่เริ่มเกมใหม่
+  for (let i = values.length - 1; i > 0; i--) {
+    const randomIndex = Math.floor(Math.random() * (i + 1));
+    [values[i], values[randomIndex]] = [values[randomIndex], values[i]];
+  }
+
   memoryMoveCount = 0;
   openCards = [];
   memoryLocked = false;
@@ -149,8 +156,9 @@ memoryGrid.addEventListener('click', (event) => {
 
     if (openCards[0].dataset.value === openCards[1].dataset.value) {
       openCards.forEach((item) => {
-        item.classList.add('matched');
+        item.classList.add('open', 'matched');
         item.setAttribute('aria-label', 'จับคู่แล้ว ' + item.dataset.value);
+        item.setAttribute('aria-pressed', 'true');
       });
       openCards = [];
 
